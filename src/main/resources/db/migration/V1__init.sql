@@ -1581,7 +1581,7 @@ create policy tenant_isolation on app.deal_permissions
 
 grant select, insert, update, delete on app.deal_permissions to blusimian_app;
 
-create table products
+create table app.products
 (
     id         uuid        not null default gen_random_uuid(),
     tenant_id  uuid        not null default app.current_tenant_id()
@@ -1592,8 +1592,18 @@ create table products
     updated_at timestamptz not null default now(),
 
 
-    constraint pk_products primary key (tenant_id, id),
+    constraint pk_products primary key (tenant_id, id)
 );
+
+alter table app.products enable row level security;
+
+create policy tenant_isolation on app.products
+    to blusimian_app
+    using (tenant_id = (select app.current_tenant_id()))
+    with check (tenant_id = (select app.current_tenant_id()));
+
+grant select, insert, update, delete on app.products to blusimian_app;
+
 
 create table product_prices
 (
@@ -1608,8 +1618,16 @@ create table product_prices
     updated_at timestamptz not null default now(),
 
 
-    constraint pk_products primary key (tenant_id, id),
+    constraint pk_prices primary key(tenant_id, id)
 );
+alter table app.product_prices enable row level security;
+
+create policy tenant_isolation on app.product_prices
+    to blusimian_app
+    using (tenant_id = (select app.current_tenant_id()))
+    with check (tenant_id = (select app.current_tenant_id()));
+
+grant select, insert, update, delete on app.product_prices to blusimian_app;
 
 
 -- --------------------------------------------------------------------------

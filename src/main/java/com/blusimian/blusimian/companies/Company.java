@@ -20,13 +20,13 @@ import java.util.UUID;
  * (it used to be a record read/written by hand-written SQL through JdbcClient).
  * JPA can't map records: Hibernate needs a no-arg constructor and mutable fields
  * so it can instantiate and populate objects reflectively.
- *
+ * <p>
  * The companies table has many more columns than this (billing/shipping address,
  * owner_id, ...). We only map the ones the app currently uses. That's fine:
  * spring.jpa.hibernate.ddl-auto=validate only checks that the columns we DO map
  * exist with matching types -- unmapped columns are left to their database
  * defaults. Map more fields here as features need them.
- *
+ * <p>
  * Tenant-defined custom field values live in the embedded CustomFieldSlots (the
  * cf_* column pool), not in a jsonb blob.
  *
@@ -37,7 +37,7 @@ import java.util.UUID;
  * exists to avoid, reintroduced at the ORM layer. With it, only the columns this
  * session actually changed appear in the SET clause, so concurrent writes to
  * different slots compose correctly.
- *
+ * <p>
  * This record is never serialized by Jackson directly -- RecordMapper turns it
  * into a flat field map first.
  */
