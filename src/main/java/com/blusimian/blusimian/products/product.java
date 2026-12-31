@@ -20,11 +20,11 @@ public class product {
     @Column(name = "active")
     private Boolean active;
 
-    @CreationTimestamp              // set once, on insert
+    @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
-    @UpdateTimestamp                // refreshed on every update
+    @UpdateTimestamp
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
