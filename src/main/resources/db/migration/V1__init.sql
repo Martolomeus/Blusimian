@@ -1581,6 +1581,20 @@ create policy tenant_isolation on app.deal_permissions
 
 grant select, insert, update, delete on app.deal_permissions to blusimian_app;
 
+create table products
+(
+    id         uuid        not null default gen_random_uuid(),
+    tenant_id  uuid        not null default app.current_tenant_id()
+        references app.tenants (id),
+    product_name not null,
+    active boolean default false,
+    created_at timestamptz not null default now(),
+    updated_at timestamptz not null default now(),
+
+
+    constraint pk_products primary key (tenant_id, id),
+);
+
 -- --------------------------------------------------------------------------
 -- app.find_login_user: the one read before a tenant is known. SECURITY DEFINER
 -- runs it as the owner, which RLS doesn't apply to, so it is kept narrow: one
