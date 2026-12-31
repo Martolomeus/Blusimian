@@ -1586,7 +1586,7 @@ create table products
     id         uuid        not null default gen_random_uuid(),
     tenant_id  uuid        not null default app.current_tenant_id()
         references app.tenants (id),
-    product_name not null,
+    product_name varchar(150) not null,
     active boolean default false,
     created_at timestamptz not null default now(),
     updated_at timestamptz not null default now(),
@@ -1594,6 +1594,22 @@ create table products
 
     constraint pk_products primary key (tenant_id, id),
 );
+
+create table product_prices
+(
+    id         uuid        not null default gen_random_uuid(),
+    tenant_id  uuid        not null default app.current_tenant_id()
+        references app.tenants (id),
+    start_date date not null,
+    end_date date,
+    currency varchar(3) not null,
+    created_at timestamptz not null default now(),
+    updated_at timestamptz not null default now(),
+
+
+    constraint pk_products primary key (tenant_id, id),
+);
+
 
 -- --------------------------------------------------------------------------
 -- app.find_login_user: the one read before a tenant is known. SECURITY DEFINER
