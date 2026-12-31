@@ -1603,6 +1603,7 @@ create table product_prices
     start_date date not null,
     end_date date,
     currency varchar(3) not null,
+    price numeric(32,12) not null,
     created_at timestamptz not null default now(),
     updated_at timestamptz not null default now(),
 
